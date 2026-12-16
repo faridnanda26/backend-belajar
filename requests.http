@@ -1,0 +1,114 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk3MjM2MzI2LCJleHAiOjE3OTcyMzcyMjZ9.u74wN7M56_2dyj6dmCvubjjqEFA_1pLq3AkdLBL99r0
+@refresh = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzk3MjM2MzI2LCJleHAiOjE3OTc4NDExMjZ9.Oq53ctoRy470uAsseru_8-nLFcU4GrJsc95jYzf14h4
+
+### Daftar semua mahasiswa
+GET {{baseUrl}}/mahasiswa
+Authorization: Bearer {{token}}
+
+### Filter berdasarkan semester
+GET {{baseUrl}}/mahasiswa?semester=6
+Authorization: Bearer {{token}}
+
+### Detail satu mahasiswa
+GET {{baseUrl}}/mahasiswa/3
+Authorization: Bearer {{token}}
+
+### Mahasiswa yang tidak ada: harus 404 NOT_FOUND
+GET {{baseUrl}}/mahasiswa/999
+Authorization: Bearer {{token}}
+
+### URL yang tidak dikenal: harus 404 ROUTE_NOT_FOUND
+GET {{baseUrl}}/mahasiswa/abc
+Authorization: Bearer {{token}}
+
+### Buat mahasiswa baru: harus 201
+POST {{baseUrl}}/mahasiswa
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nim": "F1D021026",
+    "nama": "Fitri",
+    "ipk": 3.9,
+    "semester": 7,
+    "email": "faridnanda@gmail.com"
+}
+
+### Tanpa token: harus 401
+POST {{baseUrl}}/mahasiswa
+Content-Type: application/json
+
+{ "nim": "F1D021011", "nama": "Gita" }
+
+### Tanpa nama: harus 422
+POST {{baseUrl}}/mahasiswa
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "nim": "F1D021011" }
+
+### NIM sudah ada: harus 409
+POST {{baseUrl}}/mahasiswa
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "nim": "F1D021001", "nama": "Kembar" }
+
+### UPDATE data Mahasiswa by ID: harus 200
+PUT {{baseUrl}}/mahasiswa/35
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nim": "F1D021026",
+    "nama": "Joko",
+    "ipk": 3.6,
+    "semester": 3
+}
+
+### UPDATE data Mahasiswa ID tidak ada: harus 404
+PUT {{baseUrl}}/mahasiswa/99
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nim": "F1D021005",
+    "nama": "Joko",
+    "ipk": 3.6,
+    "semester": 3
+}
+
+### UPDATE data Mahasiswa token tidak ada: harus 401
+PUT {{baseUrl}}/mahasiswa/2
+Content-Type: application/json
+
+{
+    "nim": "F1D021005",
+    "nama": "Joko",
+    "ipk": 3.6,
+    "semester": 3
+}
+
+### UPDATE data NIM yang sudah ada: harus 409
+PUT {{baseUrl}}/mahasiswa/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nim": "F1D021001",
+    "nama": "Joko",
+    "ipk": 3.6,
+    "semester": 3
+}
+
+### DELETE data mahasiswa by ID: harus 204
+DELETE {{baseUrl}}/mahasiswa/3
+Authorization: Bearer {{token}}
+
+### DELETE data mahasiswa ID tidak ada: harus 404
+DELETE {{baseUrl}}/mahasiswa/33
+Authorization: Bearer {{token}}
+
+### DELETE data mahasiswa tanpa token: harus 401
+DELETE {{baseUrl}}/mahasiswa/3
