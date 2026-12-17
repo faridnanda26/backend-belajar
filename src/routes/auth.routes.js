@@ -1,6 +1,5 @@
 // src/routes/auth.routes.js
 import express from 'express';
-import rateLimit from 'express-rate-limit';
 import * as ctrl from '../controllers/auth.controller.js';
 import { validasi } from '../middleware/validasi.js';
 import { butuhLogin } from '../middleware/auth.js';
